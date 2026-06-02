@@ -1,0 +1,46 @@
+# Секреты
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Данные и медиа (тяжёлые файлы)
+data/images/
+data/screenshots/
+data/references/
+data/generated/
+data/competitors_manifest.json
+data/manifests/
+
+# Бинарные файлы (картинки, видео) — везде
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.mp4
+*.mov
+
+# Таблицы
+*.xlsx
+*.csv
+
+# Ассеты (изображения конкурентов и продукта)
+assets/competitors/
+assets/removed_my_skus/
+assets/WB_seo_descriptions/
+
+# Claude — локальные настройки (личные токены)
+.claude/settings.local.json
+
+# Системное
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Временные файлы
+*.tmp
+*.log
