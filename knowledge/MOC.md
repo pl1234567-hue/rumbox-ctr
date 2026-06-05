@@ -1,103 +1,54 @@
-# Карта входа в базу знаний rumbox-ctr
+# MOC — Система карточек Румбокс
+Точка входа в базу знаний. Агент начинает отсюда.
 
-Последнее обновление: 2026-06-02
+## Товар
+- [[product/product-facts]] — 750 наклеек, 8 миров, 24 листа
+- [[product/8-worlds-map]] — карта 8 миров со СТОП-правилами
+- [[product/forbidden-claims]] — разрешено и запрещено
+- [[product/source-files-index]] — исходники набора (D:\...\Исходники 8_1)
 
----
+## Целевая аудитория
+- [[audience/audience-segments]] — 7 сегментов с мотивами
 
-## Назначение
-Главная навигационная карта проекта для агентов анализа карточек, фотоворонки, CTR, SEO, ЦА и гипотез.
+## Конкуренты
+- [[competitors/search-results-patterns]] — паттерны выдачи WB ← обновлено 2026-06
 
----
+## CTR и тесты
+- [[ctr/ab-tests-log]] — журнал A/B тестов
+- [[ctr/failed-hypotheses]] — что не сработало
+- [[ctr/ctr-benchmark]] — текущие CTR и цели
+- [[ctr/winning-patterns]] — выигрышные паттерны (заполняется после тестов)
 
-## Статус проекта
+## Реклама WB
+- [[wb/ads-clusters]] — кластеры, CTR по запросам, ставки ← 2026-06
 
-| Артикул | Статус | Текущий CTR | Цель CTR | Активный тест |
-|---|---|---|---|---|
-| 402306226 «8 Миров» | 🟡 В работе | 0.04 | 0.12–0.15 | Тест #2 — готов к запуску |
-| Румбокс Цирк | 🔵 ТЗ готово | — | 0.10+ | Не запущен |
+## Промты и генерация
+- [[prompts/prompt-audit-checklist]] — живой чеклист 6 блоков с объяснениями
+- [[prompts/generation-model-notes]] — GPT Image 2, правило: промт на русском
 
----
+## Агенты (Claude Code .claude/agents/)
+| Агент | Файл | Модель | Когда запускать |
+|-------|------|--------|-----------------|
+| Конкурентолог | competitor-analyst.md | Sonnet | Первым |
+| Аналитик ЦА | audience-analyst.md | Sonnet | После конкурентолога |
+| Гипотезолог | hypothesis-strategist.md | Sonnet | После ЦА |
+| Промптолог | card-prompt-writer.md | Sonnet | После гипотез |
+| Аудитор промта | prompt-auditor.md | Sonnet | Перед генерацией |
+| Аудитор карточки | card-result-auditor.md | Sonnet | После генерации |
+| Аналитик теста | ab-test-analyst.md | Opus | После теста на WB |
 
-## Основные разделы
+## Скрипты (scripts/)
+| Скрипт | Команда | Когда |
+|--------|---------|-------|
+| Диагностика | `python scripts/diagnostics.py` | Проверка состояния |
+| Preflight | `python scripts/preflight_check.py` | Перед запуском агентов |
+| Интеграции | `python scripts/integration_check.py` | Ежедневно |
+| Ошибки | `python scripts/error_monitor.py` | При сбоях |
+| Тест | `python scripts/test_runner.py` | После изменений |
+| Вотчер | `python scripts/image_watcher.py` | При новых карточках |
+| Извлечение | `python scripts/visual_extractor.py` | Описание исходников |
 
-### Продукт
-- `product/product-facts.md` — факты товара, комплектация
-- `product/8-worlds-map.md` — карта 8 миров (список сцен для проверки на карточке)
-- `product/forbidden-claims.md` — запрещённые утверждения и технические запреты генерации
-- `product/review-photos-index.md` ⭐ — индекс 83 фото из отзывов с топ-кадрами для карточки и гипотез
-
-### Аудитория
-- `audience/audience-segments.md` — 7 сегментов ЦА с болями и триггерами
-- `audience/audience-hypothesis-matrix.md` — матрица гипотез по сегментам
-
-### Конкуренты
-- `competitors/search-results-patterns.md` ⭐ — паттерны главного фото, SEO, форматы. **Читать первым.**
-- `competitors/competitor-main-photo-patterns.md` — детальный визуальный аудит
-
-### CTR и A/B тесты
-- `ctr/ab-tests-log.md` ⭐ — история тестов + статус активных. **Читать перед любым действием.**
-- `ctr/ctr-benchmark.md` ⭐ — бенчмарки ниши, таблица конкурентов, цели. **Ключевой документ.**
-- `ctr/first-photo-rules.md` → см. `design/first-photo-rules.md`
-- `ctr/winning-patterns.md` — паттерны с доказанным ростом CTR
-- `ctr/failed-hypotheses.md` — что уже не работает, не повторять
-
-### Дизайн и генерация
-- `design/first-photo-rules.md` ⭐ — подтверждённые правила + очередь непроверенных гипотез. **Главный операционный документ.**
-- `design/prompt-rules.md` — правила написания промтов для генерации
-- `design/marketplace-card-principles.md` — общие принципы карточки маркетплейса
-
-### WB-специфика
-- `wb/ads-clusters.md` ⭐ — рекламные кластеры, CRO по кластерам, рекомендации. **Важно: у нас лучший CRO в нише 9.2%**
-- `wb/seo-clusters.md` — SEO-кластеры и ключи
-- `wb/promotion-rules.md` — правила продвижения
-
-### Промпты
-- `prompts/prompt-error-checklist.md` — частые ошибки промтов
-
----
-
-## Очередь тестов (актуально на 2026-06-01)
-
-| # | Гипотеза | Файл | Статус |
-|---|---|---|---|
-| **Тест #2** | Светлый фон + 8 миров сетка | `data/images/main-photo-tests/WB_402306226_B_2026-05-31.png` | ⏳ Загрузить на WB |
-| **Гипотеза #7** | Банка на светлом фоне (исправл. Вариант C) | `outputs/prompts/2026-06-01-jar-light-READY.md` | ✅ Промт готов → генерация |
-| **Гипотеза #5** | Глиттер-фон фиолетовый | `outputs/prompts/2026-06-02-glitter-h5-READY.md` | ✅ Промт готов → генерация |
-| **Гипотеза #6** | Пинцет крупно в кадре | `outputs/prompts/2026-06-02-pincer-h6-READY.md` | ✅ Промт готов → генерация |
-| **Гипотеза #3** | Ребёнок + «750 НАКЛЕЕК» | Нужна фотосъёмка | 📸 Съёмка |
-
-Полный файл гипотез: `outputs/hypotheses/2026-06-01-hypotheses.md`
-
----
-
-## Правило для агентов
-
-1. Начинай с этой карты
-2. Читай `ctr/ab-tests-log.md` — определи фазу цикла
-3. Читай `ctr/ctr-benchmark.md` — понимай контекст ниши
-4. Читай `competitors/search-results-patterns.md` — перед любой гипотезой
-5. Читай `design/first-photo-rules.md` — перед любым промтом или брифом
-6. Читай `product/forbidden-claims.md` — перед любой генерацией
-
----
-
-## Outputs (что уже сделано)
-
-```
-outputs/
-├── competitor-analysis/
-│   ├── 2026-05-31-visual-audit-main-photos.md   ← аудит 23 конкурентов
-│   └── 2026-05-31-seo-analysis.md               ← SEO названий
-├── audience-analysis/
-│   ├── 2026-05-31-audience-analysis.md          ← 7 сегментов ЦА, 631 отзыв
-│   └── 2026-05-31-article-402306226-analysis.md ← анализ артикула
-├── hypotheses/
-│   └── 2026-06-01-hypotheses.md                 ← гипотезы #3–#9
-├── final-cards/
-│   ├── 2026-05-31-tz-card-402306226.md          ← ТЗ на 402306226
-│   └── 2026-05-31-tz-card-rumbox-circus.md      ← ТЗ на Румбокс Цирк
-├── result-audits/
-│   └── 2026-06-01-card-audit.md                 ← аудит Вариантов B и C
-└── image-descriptions/
-    └── 2026-06-01-402306226-variants.md         ← GPT-4o описания A/B/C
-```
+## Ключевые числа (2026-06)
+- CTR «румбокс наклейки»: **6.61%** (цель: 10%+)
+- CTR «румбокс наклейки для мальчиков»: **27.33%** (аномально высокий)
+- Артикул в работе: **402306226**
