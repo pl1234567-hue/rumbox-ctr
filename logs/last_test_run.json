@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-05T01:06:48.745378",
+  "passed": 3,
+  "total": 7,
+  "failed": [
+    "diagnostics.py",
+    "preflight_check.py",
+    "integration_check.py",
+    "error_monitor.py"
+  ],
+  "all_ok": false
+}
